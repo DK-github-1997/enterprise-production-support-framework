@@ -29,7 +29,6 @@ SELECT
 FROM v$session waiter
 LEFT JOIN v$session blocker
        ON blocker.sid = waiter.blocking_session
-      AND blocker.inst_id = waiter.blocking_instance
 LEFT JOIN dba_objects obj
        ON obj.object_id = waiter.row_wait_obj#
 WHERE waiter.blocking_session_status = 'VALID'
